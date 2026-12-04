@@ -1,0 +1,31 @@
+# Plain static HTML/CSS/JS site with no build step.
+# The site's files live in the "Sking AgroTECH Mushroom" folder, so it is
+# used as the base directory and published as-is.
+[build]
+  base = "Sking AgroTECH Mushroom"
+  publish = "."
+  command = ""
+
+# Headers carried over from "Sking AgroTECH Mushroom/netlify.toml", which
+# Netlify doesn't read once this root config sets the base directory.
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/css/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
