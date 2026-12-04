@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Mushroom Products | SKING AGROTECH Catalog</title>
+  <meta name="description" content="Explore Fresh Oyster Mushrooms, Solar-Dried Oyster Mushrooms, and Protein-Rich Mushroom Powder from SKING AGROTECH, Maharashtra.">
+  <meta name="keywords" content="Oyster Mushroom price per kg, Fresh Oyster Mushroom, Dry Mushroom, Mushroom Powder, SKING AGROTECH products">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/products.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+  <link rel="apple-touch-icon" href="./images/crown.jpg">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/products.css">
+  <link rel="stylesheet" href="css/product-card.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="headerSlot"></div>
+  <div id="pageBannerSlot"></div>
+
+  <!-- 1. Main Catalog: Filter, Search, Sort & Product Grid -->
+  <section class="section products-catalog-section">
+    <div class="container">
+      <div class="products-header-row">
+        <div>
+          <span class="section-tag">Farm Direct Catalog • Pure &amp; Natural</span>
+          <h2 class="section-title">Fresh Harvest &amp; Farm Essentials</h2>
+          <p class="section-subtitle">
+            Hygienically cultivated Oyster Mushrooms, wholesome mushroom offerings, and organic farm inputs from SKING AGROTECH.
+          </p>
+        </div>
+        <span id="productCountBadge" class="products-count-pill">Loading products...</span>
+      </div>
+
+      <!-- Filter & Search Controls Bar -->
+      <div class="products-controls-bar" role="region" aria-label="Product search and filter controls">
+        <div class="products-search-box">
+          <span class="products-search-icon" aria-hidden="true">🔍</span>
+          <input
+            type="search"
+            id="productSearchInput"
+            class="products-search-input"
+            placeholder="Search oyster mushroom, fresh pack, powder, khad..."
+            aria-label="Search products"
+          >
+          <button type="button" id="clearSearchBtn" class="products-clear-btn" aria-label="Clear search" title="Clear search">✕</button>
+        </div>
+
+        <div class="products-filter-row">
+          <div class="products-filter-group" id="productCategoryPills" role="tablist" aria-label="Product categories"></div>
+
+          <div class="products-sort-wrap">
+            <select id="productSortSelect" class="products-select" aria-label="Sort products">
+              <option value="featured">Sort: Featured</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="name-asc">Name: A to Z</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Active Filter Chips + Remove Option (Auto-shown when any filter is selected) -->
+        <div class="products-active-filters" id="activeFiltersBar" hidden>
+          <div class="products-active-chips" id="activeFilterChips"></div>
+          <button type="button" id="removeAllFiltersBtn" class="products-remove-all-btn">
+            ✕ Remove Filters
+          </button>
+        </div>
+      </div>
+
+      <!-- Main Product Grid (Shown only after search or filter selection) -->
+      <div class="products-showcase-grid sk-pcard-grid" id="allProductsGrid" hidden></div>
+    </div>
+  </section>
+
+  <!-- 1. Default Offer -->
+  <section class="section" id="defaultOfferSection">
+    <div class="container">
+      <div class="sk-cat-section-box">
+        <div class="products-header-row">
+          <div>
+            <span class="section-tag">1. Default Offer</span>
+            <h2 class="section-title">Default Offer</h2>
+          </div>
+        </div>
+        <div class="products-showcase-grid sk-pcard-grid" id="defaultProductsGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Fresh Mushroom -->
+  <section class="section section-alt" id="freshMushroomSection">
+    <div class="container">
+      <div class="sk-cat-section-box">
+        <div class="products-header-row">
+          <div>
+            <span class="section-tag">2. Fresh Mushroom</span>
+            <h2 class="section-title">Fresh Mushroom</h2>
+          </div>
+        </div>
+        <div class="products-showcase-grid sk-pcard-grid" id="freshMushroomGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Dry Mushroom -->
+  <section class="section" id="dryMushroomSection">
+    <div class="container">
+      <div class="sk-cat-section-box">
+        <div class="products-header-row">
+          <div>
+            <span class="section-tag">3. Dry Mushroom</span>
+            <h2 class="section-title">Dry Mushroom</h2>
+          </div>
+        </div>
+        <div class="products-showcase-grid sk-pcard-grid" id="dryMushroomGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Mushroom Powder -->
+  <section class="section section-alt" id="mushroomPowderSection">
+    <div class="container">
+      <div class="sk-cat-section-box">
+        <div class="products-header-row">
+          <div>
+            <span class="section-tag">4. Mushroom Powder</span>
+            <h2 class="section-title">Mushroom Powder</h2>
+          </div>
+        </div>
+        <div class="products-showcase-grid sk-pcard-grid" id="mushroomPowderGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Swipeable Curated Collections (Boutique Showcase) -->
+  <section class="section section-alt products-collections-section" aria-label="Curated Product Collections">
+    <div class="container">
+      <div class="products-carousel-block">
+        <div class="products-carousel-head">
+          <div>
+            <span class="products-mini-tag">01 • DAILY PICKS</span>
+            <h3 class="products-carousel-title">Signature Oyster &amp; Harvest Selection</h3>
+          </div>
+          <div class="products-carousel-arrows">
+            <button type="button" class="products-arrow-btn" data-track="productsFeaturedTrack" data-dir="-1" aria-label="Scroll left">←</button>
+            <button type="button" class="products-arrow-btn" data-track="productsFeaturedTrack" data-dir="1" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+        <div class="products-swipe-track" id="productsFeaturedTrack"></div>
+      </div>
+
+      <div class="products-carousel-block">
+        <div class="products-carousel-head">
+          <div>
+            <span class="products-mini-tag">02 • GROWERS &amp; KITCHENS</span>
+            <h3 class="products-carousel-title">Wholesale Packs &amp; Soil Enrichment</h3>
+          </div>
+          <div class="products-carousel-arrows">
+            <button type="button" class="products-arrow-btn" data-track="productsFarmInputsTrack" data-dir="-1" aria-label="Scroll left">←</button>
+            <button type="button" class="products-arrow-btn" data-track="productsFarmInputsTrack" data-dir="1" aria-label="Scroll right">→</button>
+          </div>
+        </div>
+        <div class="products-swipe-track" id="productsFarmInputsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Product & Cultivation Video Showcase -->
+  <section class="section products-videos-section" aria-label="Product and Process Videos">
+    <div class="container">
+      <div class="products-carousel-head">
+        <div>
+          <span class="section-tag">🎥 Visual Walkthrough</span>
+          <h2 class="section-title">Harvest, Grading &amp; Pack Videos</h2>
+          <p class="section-subtitle">Swipe through clips of our fresh oyster clusters, sorting standards, and farm preparation.</p>
+        </div>
+        <div class="products-carousel-arrows">
+          <button type="button" class="products-arrow-btn" data-track="productsVideoTrack" data-dir="-1" aria-label="Previous video">←</button>
+          <button type="button" class="products-arrow-btn" data-track="productsVideoTrack" data-dir="1" aria-label="Next video">→</button>
+        </div>
+      </div>
+      <div class="products-swipe-track products-video-track" id="productsVideoTrack"></div>
+    </div>
+  </section>
+
+  <!-- Bulk Supplier Card Banner -->
+  <section class="bulk-cta-section" aria-label="Bulk Mushroom Supplier Enquiry">
+    <div class="container">
+      <div class="bulk-cta-card">
+        <div class="bulk-cta-copy">
+          <span class="bulk-cta-badge">🏨 FOR HOTELS • 🍽️ RESTAURANTS • 🛒 RETAILERS</span>
+          <h2 class="bulk-cta-title">
+            Need a regular <span>fresh mushroom supplier?</span>
+          </h2>
+          <p class="bulk-cta-sub">
+            Get farm-fresh Oyster Mushrooms at wholesale rates with reliable scheduled delivery. Tell us your quantity and we’ll send a custom quote.
+          </p>
+        </div>
+        <div class="bulk-cta-action">
+          <button type="button" id="openBulkQuoteBtn" class="bulk-cta-btn" onclick="if(window.openEnquiryModal) openEnquiryModal();">
+            <span>Request Bulk Quote</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry-modal.js"></script>
+  <script src="js/default-products.js"></script>
+  <script src="js/product-card.js"></script>
+  <script src="js/user-tracker.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>

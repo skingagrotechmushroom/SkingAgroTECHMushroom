@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <title>Product Details | SKING AGROTECH</title>
+  <meta name="description" content="Product details, pricing, and instant WhatsApp ordering for SKING AGROTECH Oyster Mushroom products.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/product-details.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/product-card.css">
+  <link rel="stylesheet" href="css/product-details.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="headerSlot"></div>
+
+  <!-- Main Editorial Product Details -->
+  <section class="section pdp-editorial-section">
+    <div class="container">
+      <div class="pdp-detail-box" id="productDetailContainer"></div>
+    </div>
+  </section>
+
+  <!-- 1st Section: Similar Products (Same Category, Boxed Horizontal Scroll / Swipe) -->
+  <section class="section pdp-related-section" aria-label="Similar Products">
+    <div class="container">
+      <div class="pdp-section-box">
+        <div class="pdp-swipe-header">
+          <div>
+            <span class="section-tag" id="similarCategoryTag">Same Category</span>
+            <h2 class="section-title" id="similarCategoryTitle">Similar Products</h2>
+            <p class="section-subtitle" id="similarCategorySubtitle">Swipe or scroll through similar harvests from this category.</p>
+          </div>
+          <div class="pdp-swipe-arrows">
+            <button type="button" class="pdp-arrow-btn" data-track="similarProductsTrack" data-dir="-1" aria-label="Previous similar product">←</button>
+            <button type="button" class="pdp-arrow-btn" data-track="similarProductsTrack" data-dir="1" aria-label="Next similar product">→</button>
+          </div>
+        </div>
+        <div class="pdp-swipe-track" id="similarProductsTrack"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2nd Section: Related Products (Dynamic Category-wise Sub-sections for Other Categories) -->
+  <section class="section pdp-category-section" aria-label="Related Products">
+    <div class="container">
+      <div class="pdp-section-box">
+        <div class="pdp-swipe-header">
+          <div>
+            <span class="section-tag" id="relatedCategoryTag">Other Categories</span>
+            <h2 class="section-title" id="relatedCategoryTitle">Related Products</h2>
+            <p class="section-subtitle" id="relatedCategorySubtitle">Explore products category-wise from other categories.</p>
+          </div>
+        </div>
+        <div class="pdp-subcategories-wrap" id="relatedCategoryGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Swipeable Farm & Harvest Video Reels -->
+  <section class="section pdp-videos-section" aria-label="Farm Harvest Videos">
+    <div class="container">
+      <div class="pdp-swipe-header">
+        <div>
+          <span class="section-tag">🎬 Farm &amp; Quality Clips</span>
+          <h2 class="section-title">Cultivation &amp; Harvest Highlights</h2>
+          <p class="section-subtitle">See how our mushrooms are grown under hygienic, controlled conditions.</p>
+        </div>
+        <div class="pdp-swipe-arrows">
+          <button type="button" class="pdp-arrow-btn" data-track="detailVideoTrack" data-dir="-1" aria-label="Previous video">←</button>
+          <button type="button" class="pdp-arrow-btn" data-track="detailVideoTrack" data-dir="1" aria-label="Next video">→</button>
+        </div>
+      </div>
+      <div class="pdp-swipe-track" id="detailVideoTrack"></div>
+    </div>
+  </section>
+
+  <!-- Bulk Supplier Card Banner -->
+  <section class="bulk-cta-section" aria-label="Bulk Mushroom Supplier Enquiry">
+    <div class="container">
+      <div class="bulk-cta-card">
+        <div class="bulk-cta-copy">
+          <span class="bulk-cta-badge">🏨 FOR HOTELS • 🍽️ RESTAURANTS • 🛒 RETAILERS</span>
+          <h2 class="bulk-cta-title">
+            Need a regular <span>fresh mushroom supplier?</span>
+          </h2>
+          <p class="bulk-cta-sub">
+            Get farm-fresh Oyster Mushrooms at wholesale rates with reliable scheduled delivery. Tell us your quantity and we’ll send a custom quote.
+          </p>
+        </div>
+        <div class="bulk-cta-action">
+          <button type="button" id="openBulkQuoteBtn" class="bulk-cta-btn" onclick="if(window.openEnquiryModal) openEnquiryModal();">
+            <span>Request Bulk Quote</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footerSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry-modal.js"></script>
+  <script src="js/default-products.js"></script>
+  <script src="js/product-card.js"></script>
+  <script src="js/user-tracker.js"></script>
+  <script src="js/product-details.js"></script>
+</body>
+</html>

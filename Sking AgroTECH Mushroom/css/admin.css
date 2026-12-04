@@ -1,0 +1,401 @@
+/* ==========================================================================
+   SKING AGROTECH - Sunrise Boutique Admin Dashboard (admin.css)
+   Matched to Sunrise-Mint (#eef6ee -> #f7f6e6 -> #fbf3dc) & Forest Gold
+   ========================================================================== */
+
+.admin-sunrise-body {
+  background: linear-gradient(95deg, #eef6ee 0%, #f7f6e6 50%, #fbf3dc 100%);
+  color: #18231e;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: 275px minmax(0, 1fr);
+  min-height: 100vh;
+}
+
+/* Left Sunrise Sidebar */
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.98) 0%, rgba(246, 243, 232, 0.98) 100%);
+  border-right: 1.5px solid rgba(200, 138, 43, 0.25);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 24px rgba(20, 54, 39, 0.04);
+  z-index: 100;
+}
+
+.admin-brand-box {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 6px 10px 18px;
+  border-bottom: 1px solid rgba(200, 138, 43, 0.22);
+  margin-bottom: 12px;
+}
+
+.admin-brand-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  object-fit: contain;
+  border: 1px solid rgba(200, 138, 43, 0.28);
+  background: #ffffff;
+}
+
+.admin-brand-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #143627;
+  line-height: 1.2;
+}
+
+.admin-brand-sub {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #9a5b13;
+}
+
+.admin-sidebar-close {
+  display: none;
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 138, 43, 0.3);
+  background: #ffffff;
+  color: #143627;
+  cursor: pointer;
+}
+
+.admin-nav-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.admin-nav-group {
+  font-size: 0.69rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #9a5b13;
+  padding: 13px 12px 5px;
+  font-weight: 800;
+}
+
+.admin-nav-btn {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #263830;
+  padding: 10px 13px;
+  border-radius: 12px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-nav-btn:hover {
+  background: rgba(254, 243, 199, 0.8);
+  border-color: rgba(200, 138, 43, 0.28);
+  color: #143627;
+}
+
+.admin-nav-btn.active {
+  background: linear-gradient(135deg, #143627 0%, #2d6a4f 100%);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(20, 54, 39, 0.18);
+}
+
+.admin-sidebar-bottom {
+  padding-top: 14px;
+  border-top: 1px solid rgba(200, 138, 43, 0.22);
+}
+
+.admin-store-link {
+  color: #143627;
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(20, 54, 39, 0.16);
+}
+
+.admin-logout-btn {
+  color: #b91c1c;
+}
+
+.admin-logout-btn:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #991b1b;
+}
+
+/* Main Content Area */
+.admin-main {
+  padding: 22px 28px 48px;
+  min-width: 0;
+}
+
+.admin-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 22px;
+  margin-bottom: 24px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(200, 138, 43, 0.24);
+  box-shadow: 0 8px 24px rgba(20, 54, 39, 0.05);
+}
+
+.admin-topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.admin-mobile-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid rgba(200, 138, 43, 0.3);
+  background: #ffffff;
+  color: #143627;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.admin-sunrise-pill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(254, 243, 199, 0.92);
+  border: 1px solid rgba(200, 138, 43, 0.34);
+  color: #9a5b13;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  margin-bottom: 4px;
+}
+
+.admin-page-heading {
+  margin: 0;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 800;
+  color: #143627;
+}
+
+.admin-topbar-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-sync-badge {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: #e6f2ea;
+  border: 1px solid rgba(45, 106, 79, 0.25);
+  color: #143627;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-panel-hidden {
+  display: none;
+}
+
+/* KPI Cards */
+.admin-kpi-grid {
+  margin-bottom: 24px;
+  gap: 18px;
+}
+
+.kpi-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid rgba(200, 138, 43, 0.24);
+  border-top: 4px solid #c88a2b;
+  box-shadow: 0 8px 22px rgba(20, 54, 39, 0.05);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.kpi-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(20, 54, 39, 0.09);
+}
+
+.kpi-tag {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #9a5b13;
+  margin-bottom: 4px;
+}
+
+.kpi-label {
+  font-size: 0.85rem;
+  color: #526059;
+  font-weight: 700;
+}
+
+.kpi-value {
+  font-size: 1.85rem;
+  font-weight: 800;
+  color: #143627;
+  margin-top: 6px;
+}
+
+/* Surface Cards & Tables */
+.admin-surface-card {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 20px;
+  padding: 24px;
+  border: 1.5px solid rgba(200, 138, 43, 0.22);
+  box-shadow: 0 10px 26px rgba(20, 54, 39, 0.05);
+}
+
+.admin-form-card {
+  margin-bottom: 24px;
+}
+
+.admin-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid rgba(200, 138, 43, 0.2);
+}
+
+.admin-card-head h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #143627;
+}
+
+.admin-toolbar-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.admin-inline-search {
+  max-width: 260px;
+  padding: 8px 14px;
+  font-size: 0.86rem;
+}
+
+.admin-compact-select {
+  width: auto;
+  min-width: 160px;
+  padding: 8px 12px;
+  font-size: 0.86rem;
+}
+
+.admin-offer-preview-thumb {
+  width: 58px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 9px;
+  border: 1px solid rgba(200, 138, 43, 0.28);
+  background: #f7f6e6;
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.admin-mini-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid rgba(20, 54, 39, 0.22);
+  background: #ffffff;
+  color: #143627;
+  transition: all 0.18s ease;
+}
+
+.admin-mini-btn:hover {
+  background: #143627;
+  color: #ffffff;
+  border-color: #143627;
+}
+
+.admin-mini-btn.is-gold {
+  background: #fef3c7;
+  border-color: rgba(200, 138, 43, 0.4);
+  color: #9a5b13;
+}
+
+.admin-mini-btn.is-gold:hover {
+  background: #c88a2b;
+  color: #ffffff;
+}
+
+.admin-mini-btn.is-danger {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+.admin-mini-btn.is-danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.admin-dash-split {
+  gap: 22px;
+}
+
+@media (max-width: 960px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-sidebar {
+    position: fixed;
+    left: -295px;
+    top: 0;
+    width: 275px;
+    transition: left 0.25s ease;
+  }
+
+  .admin-sidebar.is-open {
+    left: 0;
+  }
+
+  .admin-sidebar-close,
+  .admin-mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .admin-main {
+    padding: 16px;
+  }
+}

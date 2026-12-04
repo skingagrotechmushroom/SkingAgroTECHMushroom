@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+  <title>Farm &amp; Harvest Gallery | SKING AGROTECH</title>
+  <meta name="description" content="View real photos and videos of SKING AGROTECH's hygienic Oyster Mushroom cultivation rooms, fresh harvests, and drying process.">
+  <meta name="keywords" content="Oyster mushroom farm photos, SKING AGROTECH gallery, mushroom cultivation unit">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/gallery.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="headerSlot"></div>
+  <div id="pageBannerSlot"></div>
+
+  <!-- 1. Editorial Lookbook & Filterable Farm Showcase -->
+  <section class="section gallery-editorial-section">
+    <div class="container">
+      <div class="gallery-toolbar">
+        <div class="gallery-toolbar-copy">
+          <span class="section-tag">Visual Story • Farm to Table</span>
+          <h2 class="section-title">Inside SKING AGROTECH</h2>
+          <p class="section-subtitle">
+            Explore our hygienic cultivation rooms, morning oyster mushroom harvests, solar dehydration, and retail-ready packs.
+          </p>
+        </div>
+
+        <div class="gallery-filter-pills" id="galleryFilterBar" role="tablist" aria-label="Filter gallery by category">
+          <button type="button" class="gallery-pill active" data-filter="ALL">All Stories</button>
+          <button type="button" class="gallery-pill" data-filter="Harvesting">Fresh Harvest</button>
+          <button type="button" class="gallery-pill" data-filter="Farm">Cultivation Rooms</button>
+          <button type="button" class="gallery-pill" data-filter="Packaging">Packaging &amp; Packs</button>
+        </div>
+      </div>
+
+ 
+
+      <!-- Main Editorial Bento Grid (Clean Image-Only Cards) -->
+      <div class="gallery-bento-grid" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <!-- 2. Swipeable Lookbook Carousels -->
+  <section class="section section-alt gallery-carousels-section" aria-label="Curated Visual Collections">
+    <div class="container">
+
+      <!-- Collection A: Fresh Harvest & Products -->
+      <div class="gallery-carousel-block">
+        <div class="gallery-carousel-header">
+          <div>
+            <span class="gallery-mini-tag">01 • HARVEST LOOKBOOK</span>
+            <h3 class="gallery-carousel-title">Fresh Oyster Clusters &amp; Packs</h3>
+          </div>
+          <div class="gallery-carousel-nav">
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecProducts" data-dir="-1" aria-label="Previous slide">←</button>
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecProducts" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div>
+        <div class="gallery-swipe-track" id="gallerySecProducts"></div>
+      </div>
+
+      <!-- Collection B: Hygienic Cultivation & Farm -->
+      <div class="gallery-carousel-block">
+        <div class="gallery-carousel-header">
+          <div>
+            <span class="gallery-mini-tag">02 • CLEAN CULTIVATION</span>
+            <h3 class="gallery-carousel-title">Climate-Controlled Growing Rooms</h3>
+          </div>
+          <div class="gallery-carousel-nav">
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecFarming" data-dir="-1" aria-label="Previous slide">←</button>
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecFarming" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div>
+        <div class="gallery-swipe-track" id="gallerySecFarming"></div>
+      </div>
+
+      <!-- Collection C: Substrate, Spawning & Process -->
+      <div class="gallery-carousel-block">
+        <div class="gallery-carousel-header">
+          <div>
+            <span class="gallery-mini-tag">03 • SCIENTIFIC PROCESS</span>
+            <h3 class="gallery-carousel-title">Pasteurization, Spawning &amp; Incubation</h3>
+          </div>
+          <div class="gallery-carousel-nav">
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecCultivation" data-dir="-1" aria-label="Previous slide">←</button>
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecCultivation" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div>
+        <div class="gallery-swipe-track" id="gallerySecCultivation"></div>
+      </div>
+
+      <!-- Collection D: Brand Identity & Wholesale Dispatch -->
+      <div class="gallery-carousel-block">
+        <div class="gallery-carousel-header">
+          <div>
+            <span class="gallery-mini-tag">04 • BRAND &amp; DISPATCH</span>
+            <h3 class="gallery-carousel-title">SKING AGROTECH Packaging &amp; Identity</h3>
+          </div>
+          <div class="gallery-carousel-nav">
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecBranding" data-dir="-1" aria-label="Previous slide">←</button>
+            <button type="button" class="gallery-nav-arrow" data-track="gallerySecBranding" data-dir="1" aria-label="Next slide">→</button>
+          </div>
+        </div>
+        <div class="gallery-swipe-track" id="gallerySecBranding"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. Farm Reels & Process Videos Section -->
+  <section class="section gallery-videos-section" aria-label="Farm Video Showcase">
+    <div class="container">
+      <div class="gallery-carousel-header">
+        <div>
+          <span class="section-tag">🎬 Live Farm Reels</span>
+          <h2 class="section-title">Watch Our Farm in Action</h2>
+          <p class="section-subtitle">Swipe through harvesting clips, humidity misting, and solar dehydration sessions.</p>
+        </div>
+        <div class="gallery-carousel-nav">
+          <button type="button" class="gallery-nav-arrow" data-track="gallerySecVideos" data-dir="-1" aria-label="Previous video">←</button>
+          <button type="button" class="gallery-nav-arrow" data-track="gallerySecVideos" data-dir="1" aria-label="Next video">→</button>
+        </div>
+      </div>
+
+      <div class="gallery-swipe-track gallery-video-track" id="gallerySecVideos"></div>
+    </div>
+  </section>
+
+  <!-- Bulk Supplier Card Banner -->
+  <section class="bulk-cta-section" aria-label="Bulk Mushroom Supplier Enquiry">
+    <div class="container">
+      <div class="bulk-cta-card">
+        <div class="bulk-cta-copy">
+          <span class="bulk-cta-badge">🏨 FOR HOTELS • 🍽️ RESTAURANTS • 🛒 RETAILERS</span>
+          <h2 class="bulk-cta-title">
+            Need a regular <span>fresh mushroom supplier?</span>
+          </h2>
+          <p class="bulk-cta-sub">
+            Get farm-fresh Oyster Mushrooms at wholesale rates with reliable scheduled delivery. Tell us your quantity and we’ll send a custom quote.
+          </p>
+        </div>
+        <div class="bulk-cta-action">
+          <button type="button" id="openBulkQuoteBtn" class="bulk-cta-btn" onclick="if(window.openEnquiryModal) openEnquiryModal();">
+            <span>Request Bulk Quote</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Screen Aesthetic Lightbox Modal -->
+  <div id="galleryLightbox" class="gallery-lightbox" role="dialog" aria-modal="true" aria-label="Image Preview">
+    <button type="button" id="lightboxCloseBtn" class="lightbox-close" aria-label="Close preview">✕</button>
+    <button type="button" id="lightboxPrevBtn" class="lightbox-nav lightbox-prev" aria-label="Previous image">‹</button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="SKING AGROTECH Gallery Preview">
+      <figcaption class="lightbox-caption">
+        <span id="lightboxCounter" class="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" id="lightboxNextBtn" class="lightbox-nav lightbox-next" aria-label="Next image">›</button>
+  </div>
+
+  <div id="footerSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/enquiry-modal.js"></script>
+  <script src="js/default-products.js"></script>
+  <script src="js/user-tracker.js"></script>
+  <script src="js/gallary.js"></script>
+</body>
+</html>

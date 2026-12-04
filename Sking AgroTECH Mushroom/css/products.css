@@ -1,0 +1,718 @@
+/* ==========================================================================
+   SKING AGROTECH - Editorial & Boutique Products Page Styles (products.html)
+   ========================================================================== */
+
+.products-catalog-section {
+  padding-top: 28px;
+  padding-bottom: 28px;
+}
+
+#defaultOfferSection,
+#freshMushroomSection,
+#dryMushroomSection,
+#mushroomPowderSection {
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.products-header-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.products-header-row .section-title {
+  margin-bottom: 4px;
+}
+
+.products-count-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef6f1 0%, #f9f3e3 100%);
+  border: 1px solid rgba(200, 138, 43, 0.35);
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* Search, Filter & Sort Toolbar */
+.products-controls-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  margin-bottom: 18px;
+  border-radius: 20px;
+  background: var(--white);
+  border: 1px solid rgba(200, 138, 43, 0.22);
+  box-shadow: var(--shadow-sm);
+}
+
+.products-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.products-search-icon {
+  position: absolute;
+  left: 16px;
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.products-search-input {
+  width: 100%;
+  padding: 12px 42px 12px 44px;
+  border-radius: 12px;
+  border: 1.5px solid #dce5df;
+  background: #fafbf9;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  transition: var(--transition);
+}
+
+.products-search-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(20, 54, 39, 0.1);
+}
+
+.products-clear-btn {
+  position: absolute;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #e8efe9;
+  color: var(--primary);
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.products-clear-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.products-filter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.products-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.products-cat-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 54, 39, 0.18);
+  background: #f6f8f6;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.products-cat-pill:hover {
+  border-color: var(--gold);
+  background: #fdf8ec;
+}
+
+.products-cat-pill.active {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  border-color: var(--primary);
+  box-shadow: 0 6px 14px rgba(20, 54, 39, 0.18);
+}
+
+.products-sort-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-left: auto;
+}
+
+.products-select {
+  min-width: 195px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #dce5df;
+  background: var(--white);
+  color: var(--primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.products-select:focus {
+  outline: none;
+  border-color: var(--gold);
+}
+
+/* Main Product Showcase Grid */
+.products-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.products-showcase-grid[hidden] {
+  display: none;
+}
+
+/* Box Frame when Search or Filter is Active */
+.products-showcase-grid.is-active-result-box {
+  padding: 18px;
+  margin-top: 12px;
+  border-radius: 20px;
+  background: #fffdf6;
+  border: 2px solid var(--gold);
+  box-shadow: 0 10px 24px rgba(200, 138, 43, 0.16);
+}
+
+/* Separate Border Box for Each of the 4 Sections */
+.sk-cat-section-box {
+  background: var(--white);
+  border: 1.5px solid rgba(20, 54, 39, 0.18);
+  border-radius: 20px;
+  padding: 18px 20px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+#defaultOfferSection .sk-cat-section-box {
+  background: linear-gradient(180deg, #fffdf6 0%, var(--white) 100%);
+  border-color: rgba(200, 138, 43, 0.36);
+}
+
+#freshMushroomSection .sk-cat-section-box {
+  border-color: rgba(20, 54, 39, 0.22);
+}
+
+#dryMushroomSection .sk-cat-section-box {
+  border-color: rgba(200, 138, 43, 0.32);
+}
+
+#mushroomPowderSection .sk-cat-section-box {
+  background: linear-gradient(180deg, #f9fcf9 0%, var(--white) 100%);
+  border-color: rgba(20, 54, 39, 0.24);
+}
+
+.pdp-luxury-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid rgba(200, 138, 43, 0.22);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.pdp-luxury-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: var(--shadow-lg);
+}
+
+.pdp-luxury-media {
+  position: relative;
+  height: 245px;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.pdp-luxury-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdp-luxury-card:hover .pdp-luxury-media img {
+  transform: scale(1.06);
+}
+
+.pdp-stock-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--primary);
+  box-shadow: var(--shadow-xs);
+}
+
+.pdp-stock-badge.is-out {
+  background: rgba(185, 28, 28, 0.9);
+  color: var(--white);
+}
+
+.pdp-luxury-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.pdp-luxury-cat {
+  margin-bottom: 8px;
+}
+
+.pdp-luxury-title {
+  margin: 0 0 8px;
+  font-size: 1.16rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.pdp-luxury-desc {
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  flex: 1;
+}
+
+.pdp-luxury-price-row {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+  margin-bottom: 16px;
+  border-top: 1px solid rgba(20, 54, 39, 0.08);
+}
+
+.pdp-luxury-price {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.pdp-luxury-unit {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  white-space: nowrap;
+}
+
+/* Primary Action Buttons on Product Card */
+.pdp-luxury-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  align-items: stretch;
+}
+
+.pdp-btn-outline,
+.pdp-btn-solid {
+  min-width: 0;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 10px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: center;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.pdp-btn-outline {
+  border: 1.5px solid var(--primary);
+  background: transparent;
+  color: var(--primary);
+}
+
+.pdp-btn-outline:hover {
+  background: #f0f6f2;
+}
+
+.pdp-btn-solid {
+  border: none;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+  color: var(--white);
+  box-shadow: 0 4px 12px rgba(20, 54, 39, 0.16);
+}
+
+.pdp-btn-solid:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(20, 54, 39, 0.24);
+}
+
+/* Direct WhatsApp & Call Lead Row (Single-Line & Aligned) */
+.pdp-quick-lead-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+
+.pdp-btn-whatsapp,
+.pdp-btn-call {
+  min-width: 0;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: var(--transition);
+  box-sizing: border-box;
+}
+
+.pdp-btn-whatsapp {
+  background: #e9fbf0;
+  color: #128c4a;
+  border: 1px solid rgba(37, 211, 102, 0.42);
+}
+
+.pdp-btn-whatsapp:hover {
+  background: #25d366;
+  color: var(--white);
+  border-color: #25d366;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(37, 211, 102, 0.25);
+}
+
+.pdp-btn-call {
+  background: #fbf6ea;
+  color: var(--gold-dark);
+  border: 1px solid rgba(200, 138, 43, 0.38);
+}
+
+.pdp-btn-call:hover {
+  background: var(--gold);
+  color: var(--white);
+  border-color: var(--gold);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 14px rgba(200, 138, 43, 0.24);
+}
+
+/* Swipeable Curated Collections */
+.products-collections-section {
+  padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+.products-carousel-block {
+  margin-bottom: 28px;
+}
+
+.products-carousel-block:last-child {
+  margin-bottom: 0;
+}
+
+.products-carousel-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+
+.products-mini-tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--gold-dark);
+  margin-bottom: 4px;
+}
+
+.products-carousel-title {
+  margin: 0;
+  font-size: 1.36rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.products-carousel-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.products-arrow-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(20, 54, 39, 0.24);
+  background: var(--white);
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.products-arrow-btn:hover {
+  background: var(--primary);
+  color: var(--white);
+  border-color: var(--primary);
+}
+
+.products-swipe-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  padding-bottom: 10px;
+  cursor: grab;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(200, 138, 43, 0.45) transparent;
+}
+
+.products-swipe-track.is-dragging {
+  cursor: grabbing;
+  scroll-behavior: auto;
+}
+
+.products-swipe-card {
+  flex: 0 0 295px;
+  scroll-snap-align: start;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--white);
+  border: 1px solid rgba(200, 138, 43, 0.22);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.products-swipe-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.products-swipe-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  display: block;
+}
+
+.products-swipe-body {
+  padding: 15px 16px 17px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.products-swipe-title {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.products-swipe-meta {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-dark);
+  margin-bottom: 12px;
+}
+
+.products-swipe-link {
+  margin-top: auto;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+
+.products-swipe-link:hover {
+  color: var(--gold-dark);
+}
+
+/* Video Showcase */
+.products-videos-section {
+  padding-top: 32px;
+  padding-bottom: 32px;
+  background: linear-gradient(180deg, #fcfaf5 0%, #f3efe4 100%);
+}
+
+.products-video-card {
+  flex: 0 0 345px;
+  scroll-snap-align: start;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #10241b;
+  border: 1px solid rgba(200, 138, 43, 0.28);
+  box-shadow: var(--shadow-md);
+}
+
+.products-video-card video {
+  width: 100%;
+  height: 225px;
+  object-fit: cover;
+  display: block;
+  background: #0b1912;
+}
+
+.products-video-meta {
+  padding: 14px 16px;
+  color: var(--white);
+}
+
+.products-video-meta h4 {
+  margin: 0 0 4px;
+  font-size: 0.96rem;
+  color: #fef3c7;
+}
+
+.products-video-meta p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #cbd5e1;
+}
+
+.products-video-empty {
+  width: 100%;
+  padding: 24px 18px;
+  text-align: center;
+  border-radius: 16px;
+  background: var(--white);
+  border: 1.5px dashed rgba(200, 138, 43, 0.35);
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* Active Selected Filter Chips & Remove Button */
+.products-active-filters {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(200, 138, 43, 0.32);
+}
+
+.products-active-filters[hidden] {
+  display: none;
+}
+
+.products-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.products-filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #eef6f1;
+  border: 1px solid rgba(20, 54, 39, 0.22);
+  color: var(--primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.products-filter-chip button {
+  border: none;
+  background: rgba(20, 54, 39, 0.12);
+  color: var(--primary);
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.products-filter-chip button:hover {
+  background: #dc2626;
+  color: var(--white);
+}
+
+.products-remove-all-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(220, 38, 38, 0.35);
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.products-remove-all-btn:hover {
+  background: #dc2626;
+  color: var(--white);
+  border-color: #dc2626;
+}
+
+@media (max-width: 960px) {
+  .products-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .products-showcase-grid {
+    grid-template-columns: 1fr;
+  }
+  .sk-cat-section-box {
+    padding: 16px;
+    border-radius: 16px;
+  }
+  .products-swipe-card {
+    flex: 0 0 260px;
+  }
+  .products-video-card {
+    flex: 0 0 290px;
+  }
+}

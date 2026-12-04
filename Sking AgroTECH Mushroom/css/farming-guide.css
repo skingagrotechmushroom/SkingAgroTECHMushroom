@@ -1,0 +1,17 @@
+/* ==========================================================================
+   SKING AGROTECH - Farming Guide Page Styles (farming-guide.html)
+   ========================================================================== */
+
+.guide-climate-header {
+  margin-top: 64px;
+}
+
+.guide-stage-card h3 {
+  color: var(--primary);
+  margin-bottom: 8px;
+}
+
+.guide-stage-card p {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+}
