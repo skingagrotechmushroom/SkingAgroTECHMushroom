@@ -2,7 +2,7 @@
  * SKING AGROTECH - Global Configuration
  */
 const CONFIG = {
-  API_URL: "https://script.google.com/macros/s/AKfycbyHLIxosK9FU64A8XJPr1fzfYKloY0LB4wrHUfC34d0FqSf9extQ4hhmEqA2JHsvPYgDA/exec",
+  API_URL: "https://script.google.com/macros/s/AKfycbwaEgO6WR8kKim81y40XMb8QbiRw-koUP1WCfFMl2wXXsQnjM2oBOECe-FwXJ8QOMjbOw/exec",
   ADMIN_MOBILE: "9890486189",
   DEFAULT_ADMIN_PASS: "King@9890",
   CURRENCY: "₹",
