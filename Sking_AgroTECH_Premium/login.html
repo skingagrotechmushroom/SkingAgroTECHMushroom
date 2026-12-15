@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Login, Orders &amp; Profile | SKING AGROTECH</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="headerSlot"></div>
+  <div id="pageBannerSlot"></div>
+
+  <section class="section acc-page-section">
+    <!-- Login View -->
+    <div class="container login-card-container" id="loginCardBox">
+      <div class="acc-login-split">
+        <aside class="acc-login-aside">
+          <span class="acc-pill-badge">🌿 SKING MEMBER PORTAL</span>
+          <h2 class="acc-aside-title">Fresh Orders, Tracked Simply.</h2>
+          <p class="acc-aside-copy">
+            Sign in with your 10-digit mobile number to check your mushroom &amp; farm orders, enquiry status, and saved delivery address.
+          </p>
+          <ul class="acc-aside-list">
+            <li><strong>📦 My Orders:</strong> Track confirmed dispatches &amp; enquiries</li>
+            <li><strong>📍 Saved Profile:</strong> Fast delivery address for future orders</li>
+            <li><strong>🌾 Farm Direct:</strong> Seamless connection with SKING AGROTECH</li>
+          </ul>
+        </aside>
+
+        <div class="form-card acc-form-card">
+          <h2 class="login-heading">Customer &amp; Farm Login</h2>
+          <p class="login-subtext">
+            Enter your 10-digit mobile number to view your enquiries, order history, and delivery profile.
+          </p>
+          <div id="loginAlert" class="alert"></div>
+          <form id="loginForm">
+            <div class="form-group">
+              <label for="loginMobile">Mobile Number *</label>
+              <input
+                type="tel"
+                id="loginMobile"
+                name="mobile"
+                class="form-control"
+                maxlength="10"
+                inputmode="numeric"
+                pattern="[6-9][0-9]{9}"
+                placeholder="10-digit mobile number"
+                required
+              >
+            </div>
+            <div class="form-group login-display-none" id="adminPassGroup">
+              <label for="adminPassword">Admin Security Password *</label>
+              <input
+                type="password"
+                id="adminPassword"
+                class="form-control"
+                placeholder="Enter Admin Password"
+              >
+            </div>
+            <button type="submit" id="loginSubmitBtn" class="btn btn-primary btn-full">
+              Continue with Mobile Number
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Customer Account, My Orders & Profile View (Populated dynamically by login.js) -->
+    <div class="container login-display-none" id="customerDashboardBox"></div>
+  </section>
+
+  <div id="footerSlot"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

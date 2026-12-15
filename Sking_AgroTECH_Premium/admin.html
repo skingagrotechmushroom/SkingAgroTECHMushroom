@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKING AGROTECH - Sunrise Admin Dashboard</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body class="admin-sunrise-body">
+  <div class="admin-layout">
+    <!-- Left Navigation Sidebar -->
+    <aside id="adminSidebar" class="admin-sidebar">
+      
+
+      <div class="admin-brand-box">
+        <div class="admin-brand-link" aria-label="Sking AgroTECH">
+          <img src="./images/logo.png" alt="Sking AgroTECH" class="admin-brand-logo" onerror="this.src='./images/logo.jpg'">
+          <span class="admin-brand-text"><span class="brand-sking">Sking</span> <span class="brand-agrotech">AgroTECH</span></span>
+        </div>
+        <button type="button" id="closeAdminSidebarBtn" class="admin-sidebar-close" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="admin-nav-scroll">
+        <div class="admin-nav-group">Main</div>
+        <button type="button" class="admin-nav-btn active" data-tab="tabDashboard">📊 Dashboard Overview</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabUserActivity">🧭 User Activity</button>
+
+        <div class="admin-nav-group">Storefront &amp; Media</div>
+        <button type="button" class="admin-nav-btn" data-tab="tabProducts">🍄 Products Catalog</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabSpecialOffers">🔥 Special Offers</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabGallery">🖼️ Gallery Photos &amp; Videos</button>
+
+        <div class="admin-nav-group">Sales &amp; CRM</div>
+        <button type="button" class="admin-nav-btn" data-tab="tabEnquiries">📩 Enquiries Desk</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabOrders">📦 Confirmed Orders</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabCustomers">👥 Customers</button>
+
+        <div class="admin-nav-group">Farm Operations</div>
+        <button type="button" class="admin-nav-btn" data-tab="tabBatches">🌱 Cultivation Batches</button>
+        <button type="button" class="admin-nav-btn" data-tab="tabExpenses">💸 Farm Expenses</button>
+
+        <div class="admin-nav-group">System</div>
+        <button type="button" class="admin-nav-btn" data-tab="tabSettings">⚙️ Website Settings</button>
+      </div>
+
+      <div class="admin-sidebar-bottom">
+        <a href="index.html" class="admin-nav-btn admin-store-link">🌐 View Live Website</a>
+        <button type="button" id="adminLogoutBtn" class="admin-nav-btn admin-logout-btn">🚪 Logout</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button type="button" id="openAdminSidebarBtn" class="admin-mobile-toggle" aria-label="Open menu">☰</button>
+          <div>
+            <span class="admin-sunrise-pill">SUNRISE FARM CONTROL</span>
+            <h1 id="adminTopTitle" class="admin-page-heading">Dashboard Overview</h1>
+          </div>
+        </div>
+
+        <div class="admin-topbar-actions">
+          <span id="adminSyncStatus" class="admin-sync-badge">Ready</span>
+          <button type="button" id="adminRefreshSheetBtn" class="btn btn-outline btn-sm">↻ Sync Sheet</button>
+          <button type="button" id="adminExportJsonBtn" class="btn btn-accent btn-sm">⬇ Backup JSON</button>
+        </div>
+      </header>
+
+      <div id="adminGlobalAlert" class="alert" role="alert"></div>
+
+      <!-- 1. DASHBOARD OVERVIEW -->
+      <section id="tabDashboard" class="admin-tab-panel">
+        <div class="kpi-grid admin-kpi-grid">
+          <div class="kpi-card is-clickable" data-jump-tab="tabProducts" role="button" tabindex="0">
+            <span class="kpi-tag">Catalog</span>
+            <div class="kpi-label">Active Products</div>
+            <div id="kpiProducts" class="kpi-value">0</div>
+            <span class="admin-kpi-hint">Manage products →</span>
+          </div>
+          <div class="kpi-card is-clickable" data-scroll-target="dashStockWatchCard" role="button" tabindex="0">
+            <span class="kpi-tag">Inventory</span>
+            <div class="kpi-label">Total Stock Units</div>
+            <div id="kpiStock" class="kpi-value">0</div>
+            <span class="admin-kpi-hint">View stock watch ↓</span>
+          </div>
+          <div class="kpi-card is-clickable" data-jump-tab="tabEnquiries" role="button" tabindex="0">
+            <span class="kpi-tag">Leads</span>
+            <div class="kpi-label">New Enquiries</div>
+            <div id="kpiPendingEnq" class="kpi-value">0</div>
+            <span class="admin-kpi-hint">Open enquiries desk →</span>
+          </div>
+          <div class="kpi-card is-clickable" data-jump-tab="tabOrders" role="button" tabindex="0">
+            <span class="kpi-tag">Fulfillment</span>
+            <div class="kpi-label">Total Orders</div>
+            <div id="kpiOrders" class="kpi-value">0</div>
+            <span class="admin-kpi-hint">View orders ledger →</span>
+          </div>
+          <div class="kpi-card is-clickable is-revenue-card" data-scroll-target="dashGrossRevenueSection" role="button" tabindex="0">
+            <span class="kpi-tag">Revenue</span>
+            <div class="kpi-label">Gross Revenue</div>
+            <div id="kpiSales" class="kpi-value">₹0</div>
+            <span class="admin-kpi-hint">View breakdown ↓</span>
+          </div>
+          <div class="kpi-card is-clickable" data-jump-tab="tabExpenses" role="button" tabindex="0">
+            <span class="kpi-tag">Outflow</span>
+            <div class="kpi-label">Total Expenses</div>
+            <div id="kpiExpense" class="kpi-value">₹0</div>
+            <span class="admin-kpi-hint">Manage expenses →</span>
+          </div>
+        </div>
+
+        <div class="grid-2 admin-dash-split">
+          <div class="admin-surface-card">
+            <div class="admin-card-head">
+              <h3>📩 Recent Customer Enquiries</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-jump-tab="tabEnquiries">View All</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Product &amp; Qty</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="dashRecentEnquiriesBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="dashStockWatchCard" class="admin-surface-card">
+            <div class="admin-card-head">
+              <h3>🍄 Product Stock Watch</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-jump-tab="tabProducts">Manage</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                  </tr>
+                </thead>
+                <tbody id="dashStockWatchBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- GROSS REVENUE BREAKDOWN -->
+        <div id="dashGrossRevenueSection" class="admin-surface-card admin-revenue-section">
+          <div class="admin-card-head">
+            <div>
+              <h3>💰 Gross Revenue Breakdown</h3>
+              <small class="admin-head-hint">Live sales across Fresh Mushroom, Dry Mushroom, Mushroom Powder, Offer &amp; Overall Sales.</small>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" data-jump-tab="tabOrders">Open Orders Ledger →</button>
+          </div>
+
+          <div class="admin-rev-summary-grid">
+            <div class="admin-rev-mini-card">
+              <span class="admin-rev-mini-label">Gross Sales (Active Orders)</span>
+              <strong id="revGrossSales" class="admin-rev-mini-val">₹0</strong>
+            </div>
+            <div class="admin-rev-mini-card">
+              <span class="admin-rev-mini-label">Total Farm Expenses</span>
+              <strong id="revTotalExpense" class="admin-rev-mini-val is-red">₹0</strong>
+            </div>
+            <div class="admin-rev-mini-card">
+              <span class="admin-rev-mini-label">Net Surplus / Profit</span>
+              <strong id="revNetProfit" class="admin-rev-mini-val is-green">₹0</strong>
+            </div>
+            <div class="admin-rev-mini-card">
+              <span class="admin-rev-mini-label">Gross Margin</span>
+              <strong id="revProfitMargin" class="admin-rev-mini-val is-gold">0%</strong>
+            </div>
+          </div>
+
+          <div class="admin-rev-split">
+            <div class="admin-rev-box">
+              <h4>Sales by Category &amp; Overall Sales</h4>
+              <div id="dashCategorySalesList" class="admin-cat-sales-list"></div>
+            </div>
+
+            <div class="admin-rev-box">
+              <h4>Orders by Status</h4>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Order Status</th>
+                      <th>Orders</th>
+                      <th>Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashOrderStatusBreakdownBody"></tbody>
+                </table>
+              </div>
+
+              <div class="admin-top-prod-block">
+                <h5>Top Selling Products</h5>
+                <div id="dashTopProductsList" class="admin-top-prod-list"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1B. IDENTIFIED USER ACTIVITY & ANALYTICS -->
+      <section id="tabUserActivity" class="admin-tab-panel admin-panel-hidden">
+        <div class="kpi-grid admin-kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-tag">Audience</span>
+            <div class="kpi-label">Identified Users</div>
+            <div id="uaTotalUsers" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-tag">Traffic</span>
+            <div class="kpi-label">Active Sessions</div>
+            <div id="uaTotalSessions" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-tag">Engagement</span>
+            <div class="kpi-label">Details Modal Views</div>
+            <div id="uaDetailsViews" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-tag">Promotions</span>
+            <div class="kpi-label">Offer Views &amp; Clicks</div>
+            <div id="uaOfferChecks" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-tag">Intent</span>
+            <div class="kpi-label">Enquiry CTA Clicks</div>
+            <div id="uaEnquiryClicks" class="kpi-value">0</div>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-tag">Conversions</span>
+            <div class="kpi-label">Enquiries Submitted</div>
+            <div id="uaEnquirySubmits" class="kpi-value">0</div>
+          </div>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <div>
+              <h3>🧭 Identified User Activity Log</h3>
+              <small class="admin-head-hint">Shows activity only for identified users with a verified mobile number.</small>
+            </div>
+            <div class="admin-toolbar-inline">
+              <select id="adminActivityEventFilter" class="form-control admin-compact-select">
+                <option value="ALL">All Event Types</option>
+                <option value="page_view">Page View</option>
+                <option value="product_details_view">Product Details View</option>
+                <option value="offer_view">Offer View</option>
+                <option value="offer_click">Offer Click</option>
+                <option value="enquiry_click">Enquiry CTA Click</option>
+                <option value="enquiry_submit">Enquiry Submitted</option>
+              </select>
+              <input type="search" id="adminActivitySearch" class="form-control admin-inline-search" placeholder="Search user, mobile, product, event...">
+              <button type="button" id="adminRefreshActivityBtn" class="btn btn-outline btn-sm">↻ Refresh</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Identified User</th>
+                  <th>Event</th>
+                  <th>Page</th>
+                  <th>Product / Category</th>
+                  <th>Details</th>
+                  <th>Device</th>
+                </tr>
+              </thead>
+              <tbody id="adminUserActivityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. PRODUCTS CATALOG & CATEGORIES -->
+      <section id="tabProducts" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <div>
+              <h3>🗂️ Product Categories</h3>
+              <small class="admin-head-hint">Add or remove categories used in your catalog &amp; product form.</small>
+            </div>
+            <button type="button" id="adminResetDefaultCategoriesBtn" class="btn btn-outline btn-sm">Reset Default 3</button>
+          </div>
+
+          <div id="adminCategoryChipsList" class="admin-category-chips-row"></div>
+
+          <div class="admin-category-add-row">
+            <input type="text" id="adminNewCategoryInput" class="form-control admin-category-input" placeholder="New category name (e.g. Spawn & Kits)">
+            <button type="button" id="adminAddCategoryBtn" class="btn btn-accent btn-sm">+ Add Category</button>
+          </div>
+        </div>
+
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3 id="productFormHeading">➕ Add New Product</h3>
+            <button type="button" id="resetProductFormBtn" class="btn btn-outline btn-sm">Clear Form</button>
+          </div>
+          <form id="adminProductForm">
+            <input type="hidden" name="id" id="prodIdInput">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" name="name" class="form-control" placeholder="e.g. Fresh Oyster Mushroom" required>
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select name="category" class="form-control" required>
+                  <option value="Fresh Mushroom">Fresh Mushroom</option>
+                  <option value="Dry Mushroom">Dry Mushroom</option>
+                  <option value="Mushroom Powder">Mushroom Powder</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Showcase Section</label>
+                <select name="showcaseSection" class="form-control">
+                  <option value="catalog">Catalog Grid (Default)</option>
+                  <option value="daily_picks">01 • Daily Farm Picks</option>
+                  <option value="growers_kitchens">02 • Growers &amp; Commercial Kitchens</option>
+                  <option value="both">Both Highlights</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Price (₹) *</label>
+                <input type="number" name="price" min="1" step="1" class="form-control" placeholder="160" required>
+              </div>
+              <div class="form-group">
+                <label>Unit *</label>
+                <input type="text" name="unit" class="form-control" value="Kg" placeholder="Kg / 200g Pack / 100g Jar" required>
+              </div>
+              <div class="form-group">
+                <label>Available Stock *</label>
+                <input type="number" name="stock" min="0" step="1" class="form-control" value="50" required>
+              </div>
+              <div class="form-group">
+                <label>Stock Status</label>
+                <select name="availability" class="form-control">
+                  <option value="In Stock">In Stock</option>
+                  <option value="Low Stock">Low Stock</option>
+                  <option value="Out of Stock">Out of Stock</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Listing Status</label>
+                <select name="status" class="form-control">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Image Path / URL</label>
+                <input type="text" name="image" class="form-control" value="./images/fresh-oyster.jpg" placeholder="./images/fresh-oyster.jpg">
+              </div>
+              <div class="form-group full">
+                <label>Description</label>
+                <textarea name="description" rows="2" class="form-control" placeholder="Harvested fresh each morning, chemical-free, rich in protein & fiber..."></textarea>
+              </div>
+            </div>
+            <button type="submit" id="saveProductBtn" class="btn btn-primary">Save Product to Website &amp; Sheet</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>All Products in Catalog</h3>
+            <input type="search" id="adminProductSearch" class="form-control admin-inline-search" placeholder="Search product name or category...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Product</th>
+                  <th>Price</th>
+                  <th>Stock</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminProductsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SPECIAL OFFERS MANAGER -->
+      <section id="tabSpecialOffers" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3 id="offerFormHeading">🔥 Add Special Offer</h3>
+            <button type="button" id="resetOfferFormBtn" class="btn btn-outline btn-sm">Clear Form</button>
+          </div>
+          <form id="adminSpecialOfferForm">
+            <input type="hidden" name="id" id="offerIdInput">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Offer / Combo Title *</label>
+                <input type="text" name="name" class="form-control" placeholder="e.g. Harvest Family Combo (2 Kg Fresh + 100g Powder)" required>
+              </div>
+              <div class="form-group">
+                <label>Offer Badge / Highlight *</label>
+                <input type="text" name="offerText" class="form-control" placeholder="e.g. Flat ₹60 Off • Weekend Harvest Deal" required>
+              </div>
+              <div class="form-group">
+                <label>Original MRP (₹)</label>
+                <input type="number" name="mrp" min="0" step="1" class="form-control" placeholder="420">
+              </div>
+              <div class="form-group">
+                <label>Offer Price (₹) *</label>
+                <input type="number" name="price" min="1" step="1" class="form-control" placeholder="360" required>
+              </div>
+              <div class="form-group">
+                <label>Unit *</label>
+                <input type="text" name="unit" class="form-control" value="Kg" placeholder="Kg / Combo / Pack" required>
+              </div>
+              <div class="form-group">
+                <label>Offer Category</label>
+                <input type="text" name="category" class="form-control" value="Offer" placeholder="Offer / Bulk Deal / Combo">
+              </div>
+              <div class="form-group">
+                <label>Offer Status</label>
+                <select name="status" class="form-control">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Image Path / URL</label>
+                <input type="text" name="image" class="form-control" value="./images/fresh-oyster.jpg" placeholder="./images/fresh-oyster.jpg">
+              </div>
+              <div class="form-group full">
+                <label>Offer Details / Terms</label>
+                <textarea name="description" rows="2" class="form-control" placeholder="Limited farm batch available for home & hotel delivery..."></textarea>
+              </div>
+            </div>
+            <button type="submit" id="saveOfferBtn" class="btn btn-primary">Save Special Offer</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>Active &amp; Scheduled Special Offers</h3>
+            <input type="search" id="adminOfferSearch" class="form-control admin-inline-search" placeholder="Search offer title or tag...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Image</th>
+                  <th>Offer Title</th>
+                  <th>Offer Tag</th>
+                  <th>Offer Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminSpecialOffersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. GALLERY PHOTOS & VIDEOS -->
+      <section id="tabGallery" class="admin-tab-panel admin-panel-hidden">
+        <div class="grid-2 admin-dash-split">
+          <div class="admin-surface-card admin-form-card">
+            <div class="admin-card-head">
+              <h3>🖼️ Add / Edit Gallery Photo</h3>
+              <button type="button" id="resetGalleryFormBtn" class="btn btn-outline btn-sm">Clear</button>
+            </div>
+            <form id="adminGalleryForm">
+              <input type="hidden" name="id" id="galIdInput">
+              <div class="form-group">
+                <label>Photo Title</label>
+                <input type="text" name="title" class="form-control" placeholder="e.g. Morning Oyster Harvest">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <input type="text" name="category" class="form-control" value="Farm" placeholder="Farm / Harvesting / Packaging">
+              </div>
+              <div class="form-group">
+                <label>Image URL / Path</label>
+                <input type="text" name="url" class="form-control" placeholder="./images/harvest-1.jpg or https://...">
+              </div>
+              <div class="form-group">
+                <label>Status</label>
+                <select name="status" class="form-control">
+                  <option value="Active">Active</option>
+                  <option value="Inactive">Inactive</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Gallery Photo</button>
+            </form>
+          </div>
+
+          <div class="admin-surface-card admin-form-card">
+            <div class="admin-card-head">
+              <h3>🎬 Add Gallery Video Reel</h3>
+            </div>
+            <form id="adminVideoForm">
+              <div class="form-group">
+                <label>Video Title</label>
+                <input type="text" name="title" class="form-control" placeholder="e.g. Inside Our Clean Growing Room">
+              </div>
+              <div class="form-group">
+                <label>Category</label>
+                <select name="category" class="form-control">
+                  <option value="Farming">Farming</option>
+                  <option value="Harvesting">Harvesting</option>
+                  <option value="Packaging">Packaging</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Video URL (.mp4 / YouTube / Drive link) *</label>
+                <input type="text" name="src" class="form-control" placeholder="https://... or ./videos/reel.mp4" required>
+              </div>
+              <div class="form-group">
+                <label>Poster / Thumbnail Image URL</label>
+                <input type="text" name="poster" class="form-control" placeholder="./images/fresh-oyster.jpg">
+              </div>
+              <div class="form-group">
+                <label>Short Caption</label>
+                <input type="text" name="caption" class="form-control" placeholder="Fresh morning harvest clip">
+              </div>
+              <button type="submit" class="btn btn-accent">Add Video to Gallery</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>Gallery Media Items</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Preview</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminGalleryTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. ENQUIRIES DESK -->
+      <section id="tabEnquiries" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <div>
+              <h3>📩 Customer &amp; Bulk Enquiries</h3>
+              <small class="admin-head-hint">Update status directly in DB, message on WhatsApp, or convert to a confirmed order.</small>
+            </div>
+            <div class="admin-toolbar-inline">
+              <select id="adminEnqStatusFilter" class="form-control admin-compact-select">
+                <option value="ALL">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Done">Done</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <input type="search" id="adminEnqSearch" class="form-control admin-inline-search" placeholder="Search name, mobile, city, product...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID &amp; Date</th>
+                  <th>Customer</th>
+                  <th>Location</th>
+                  <th>Product &amp; Qty</th>
+                  <th>Type &amp; Notes</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminEnquiriesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. CONFIRMED ORDERS LEDGER -->
+      <section id="tabOrders" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3 id="orderFormHeading">📦 Create / Edit Order</h3>
+            <button type="button" id="resetOrderFormBtn" class="btn btn-outline btn-sm">Clear Form</button>
+          </div>
+          <form id="adminOrderForm">
+            <input type="hidden" name="id" id="orderIdInput">
+            <input type="hidden" name="sourceEnquiryId" id="orderSourceEnquiryIdInput">
+            <datalist id="adminOrderProductSuggestions"></datalist>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Customer Name *</label>
+                <input type="text" name="customerName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Mobile Number *</label>
+                <input type="tel" name="mobile" pattern="[0-9]{10}" maxlength="10" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Product Name *</label>
+                <input type="text" name="product" id="orderProductInput" list="adminOrderProductSuggestions" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Quantity *</label>
+                <input type="number" name="quantity" id="orderQtyInput" min="0.1" step="0.1" value="1" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Unit *</label>
+                <input type="text" name="unit" id="orderUnitInput" value="Kg" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Total Amount (₹) *</label>
+                <input type="number" name="total" id="orderTotalInput" min="0" step="1" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>City / Village</label>
+                <input type="text" name="city" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Order Status *</label>
+                <select name="status" class="form-control">
+                  <option value="Confirmed">Confirmed</option>
+                  <option value="Dispatched">Dispatched</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" id="saveOrderBtn" class="btn btn-primary">Save Order to Sheet</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <div>
+              <h3>All Orders Ledger</h3>
+              <small class="admin-head-hint">Live fulfillment status, WhatsApp updates &amp; revenue ledger synced with Google Sheet.</small>
+            </div>
+            <div class="admin-toolbar-inline">
+              <select id="adminOrderStatusFilter" class="form-control admin-compact-select">
+                <option value="ALL">All Statuses</option>
+                <option value="Confirmed">Confirmed</option>
+                <option value="Dispatched">Dispatched</option>
+                <option value="Delivered">Delivered</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <input type="search" id="adminOrderSearch" class="form-control admin-inline-search" placeholder="Search order ID, enquiry ID, customer, product...">
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order ID &amp; Date</th>
+                  <th>Customer</th>
+                  <th>Product &amp; Qty</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Actions &amp; WhatsApp</th>
+                </tr>
+              </thead>
+              <tbody id="adminOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. CUSTOMERS DIRECTORY -->
+      <section id="tabCustomers" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>👥 Registered &amp; Ordering Customers</h3>
+            <input type="search" id="adminCustomerSearch" class="form-control admin-inline-search" placeholder="Search customer name or mobile...">
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Name &amp; Category</th>
+                  <th>Mobile</th>
+                  <th>City &amp; Pincode</th>
+                  <th>Saved Address</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminCustomersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. FARM BATCHES -->
+      <section id="tabBatches" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3>🌱 Add / Update Cultivation Batch</h3>
+            <button type="button" id="resetBatchFormBtn" class="btn btn-outline btn-sm">Clear Form</button>
+          </div>
+          <form id="adminBatchForm">
+            <input type="hidden" name="id" id="batchIdInput">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Batch Code / Room *</label>
+                <input type="text" name="batchCode" class="form-control" placeholder="e.g. BATCH-OCT-01 (Room A)" required>
+              </div>
+              <div class="form-group">
+                <label>Spawn / Inoculation Date *</label>
+                <input type="date" name="spawnDate" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Total Bags Count *</label>
+                <input type="number" name="bags" min="1" class="form-control" placeholder="250" required>
+              </div>
+              <div class="form-group">
+                <label>Harvested Yield (Kg)</label>
+                <input type="number" name="yieldKg" min="0" step="0.5" value="0" class="form-control">
+              </div>
+              <div class="form-group">
+                <label>Batch Stage *</label>
+                <select name="status" class="form-control">
+                  <option value="Incubation">Incubation</option>
+                  <option value="Pinning">Pinning / Fruiting</option>
+                  <option value="Harvested">Harvested</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Notes</label>
+                <input type="text" name="notes" class="form-control" placeholder="Humidity 85%, Temp 25°C">
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Batch Record</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>Farm Cultivation Batches</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Batch Code</th>
+                  <th>Spawn Date</th>
+                  <th>Bags</th>
+                  <th>Yield (Kg)</th>
+                  <th>Stage</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBatchesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. FARM EXPENSES -->
+      <section id="tabExpenses" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3>💸 Record Farm Expense</h3>
+          </div>
+          <form id="adminExpenseForm">
+            <input type="hidden" name="id" id="expenseIdInput">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Expense Title *</label>
+                <input type="text" name="title" class="form-control" placeholder="e.g. Wheat Straw &amp; Spawn Purchase" required>
+              </div>
+              <div class="form-group">
+                <label>Category *</label>
+                <select name="category" class="form-control">
+                  <option value="Spawn &amp; Raw Material">Spawn &amp; Raw Material</option>
+                  <option value="Packaging &amp; Bags">Packaging &amp; Bags</option>
+                  <option value="Electricity &amp; Water">Electricity &amp; Water</option>
+                  <option value="Transport &amp; Delivery">Transport &amp; Delivery</option>
+                  <option value="Labor &amp; Maintenance">Labor &amp; Maintenance</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Amount (₹) *</label>
+                <input type="number" name="amount" min="1" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Date *</label>
+                <input type="date" name="date" class="form-control" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Save Expense</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card">
+          <div class="admin-card-head">
+            <h3>Expense Ledger</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Title</th>
+                  <th>Category</th>
+                  <th>Amount</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminExpensesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. BUSINESS & WEBSITE SETTINGS -->
+      <section id="tabSettings" class="admin-tab-panel admin-panel-hidden">
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3>⚙️ Website &amp; Business Contact Settings</h3>
+          </div>
+          <form id="adminSettingsForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>Business Name *</label>
+                <input type="text" name="businessName" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Display Phone Number *</label>
+                <input type="text" name="phone" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number (with 91) *</label>
+                <input type="text" name="whatsapp" class="form-control" placeholder="919890486189" required>
+              </div>
+              <div class="form-group">
+                <label>Business Email *</label>
+                <input type="email" name="email" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Farm Address *</label>
+                <input type="text" name="address" class="form-control" required>
+              </div>
+              <div class="form-group">
+                <label>Operating Hours *</label>
+                <input type="text" name="hours" class="form-control" required>
+              </div>
+              <div class="form-group full">
+                <label>Google Maps URL</label>
+                <input type="url" name="mapsUrl" class="form-control">
+              </div>
+            </div>
+            <button type="submit" id="saveSettingsBtn" class="btn btn-primary">Save Settings to Live Website</button>
+          </form>
+        </div>
+
+        <div class="admin-surface-card admin-form-card">
+          <div class="admin-card-head">
+            <h3>🔐 Admin Password Security</h3>
+          </div>
+          <form id="adminPasswordForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label>New Admin Password *</label>
+                <input type="password" name="newPass" minlength="6" class="form-control" placeholder="Enter new password" required>
+              </div>
+              <div class="form-group">
+                <label>Confirm Password *</label>
+                <input type="password" name="confirmPass" minlength="6" class="form-control" placeholder="Re-enter password" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent">Update Admin Password</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/admin.js"></script>
+</body>
+</html>

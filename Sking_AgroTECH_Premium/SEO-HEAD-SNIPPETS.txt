@@ -1,0 +1,117 @@
+================================================================================
+SKING AGROTECH - GOOGLE SEO & CROWN FAVICON HEAD SNIPPETS
+(तुमच्या मूळ HTML फाइल्सच्या <head> मध्ये फक्त खालील संबंधित कोड पेस्ट करा. तुमचे मूळ CSS/JS/Admin काहीही बदलण्याची गरज नाही.)
+================================================================================
+
+--------------------------------------------------------------------------------
+1) index.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>SKING AGROTECH | Fresh Oyster Mushrooms, Dry Mushroom &amp; Powder in Maharashtra</title>
+  <meta name="description" content="Buy 100% farm-fresh Oyster Mushrooms, Solar Dried Mushrooms, and Mushroom Powder directly from SKING AGROTECH, Phondshiras, Maharashtra. Retail &amp; bulk supply available.">
+  <meta name="keywords" content="SKING AGROTECH, Oyster Mushroom Maharashtra, Fresh Mushroom Pune, Dry Oyster Mushroom, Mushroom Powder, Phondshiras Mushroom Farm">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/">
+
+  <!-- Crown Favicon -->
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+  <link rel="apple-touch-icon" href="./images/crown.jpg">
+
+  <!-- Open Graph / WhatsApp & Social Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SKING AGROTECH">
+  <meta property="og:title" content="SKING AGROTECH | Fresh Oyster Mushrooms &amp; Agro Products">
+  <meta property="og:description" content="Farm-fresh Oyster Mushrooms, Dry Mushroom &amp; Mushroom Powder from Phondshiras, Maharashtra.">
+  <meta property="og:url" content="https://skingagrotechmushroom.netlify.app/">
+  <meta property="og:image" content="https://skingagrotechmushroom.netlify.app/images/crown.jpg">
+
+  <!-- Google LocalBusiness Schema (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "SKING AGROTECH",
+    "image": "https://skingagrotechmushroom.netlify.app/images/logo.jpg",
+    "telephone": "+91-98904-86189",
+    "email": "contact@skingagrotech.in",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Phondshiras",
+      "addressRegion": "Maharashtra",
+      "addressCountry": "IN"
+    },
+    "url": "https://skingagrotechmushroom.netlify.app/"
+  }
+  </script>
+
+
+--------------------------------------------------------------------------------
+2) products.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>Our Mushroom Products | SKING AGROTECH Catalog</title>
+  <meta name="description" content="Explore Fresh Oyster Mushrooms, Solar-Dried Oyster Mushrooms, and Protein-Rich Mushroom Powder from SKING AGROTECH, Maharashtra.">
+  <meta name="keywords" content="Oyster Mushroom price per kg, Fresh Oyster Mushroom, Dry Mushroom, Mushroom Powder, SKING AGROTECH products">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/products.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+  <link rel="apple-touch-icon" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+3) product-details.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>Product Details | SKING AGROTECH</title>
+  <meta name="description" content="Product details, pricing, and instant WhatsApp ordering for SKING AGROTECH Oyster Mushroom products.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/product-details.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+4) bulk-order.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>Bulk &amp; Wholesale Oyster Mushroom Orders | SKING AGROTECH</title>
+  <meta name="description" content="Partner with SKING AGROTECH for wholesale Oyster Mushroom supply for hotels, restaurants, retailers, and distributors in Maharashtra.">
+  <meta name="keywords" content="Wholesale oyster mushroom supplier Maharashtra, bulk mushroom order Pune, hotel mushroom supplier">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/bulk-order.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+5) about.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>About SKING AGROTECH | Sustainable Oyster Mushroom Farm</title>
+  <meta name="description" content="Learn about SKING AGROTECH's scientific, chemical-free Oyster Mushroom farming in Phondshiras, Maharashtra.">
+  <meta name="keywords" content="About SKING AGROTECH, Oyster mushroom farming Maharashtra, Phondshiras mushroom farm">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/about.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+6) gallery.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>Farm &amp; Harvest Gallery | SKING AGROTECH</title>
+  <meta name="description" content="View real photos and videos of SKING AGROTECH's hygienic Oyster Mushroom cultivation rooms, fresh harvests, and drying process.">
+  <meta name="keywords" content="Oyster mushroom farm photos, SKING AGROTECH gallery, mushroom cultivation unit">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/gallery.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+7) contact.html च्या <head> मध्ये पेस्ट करा:
+--------------------------------------------------------------------------------
+  <title>Contact Us | SKING AGROTECH Mushroom Farm</title>
+  <meta name="description" content="Contact SKING AGROTECH in Phondshiras, Maharashtra for fresh Oyster Mushroom orders, farm visits, and wholesale enquiries.">
+  <meta name="keywords" content="Contact SKING AGROTECH, Phondshiras mushroom farm phone number, mushroom order WhatsApp">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://skingagrotechmushroom.netlify.app/contact.html">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">
+
+
+--------------------------------------------------------------------------------
+8) admin.html आणि login.html च्या <head> मध्ये पेस्ट करा (Google ला खाजगी पेज इंडेक्स न करण्यासाठी):
+--------------------------------------------------------------------------------
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/jpeg" href="./images/crown.jpg">

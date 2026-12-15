@@ -1,0 +1,136 @@
+/* ==========================================================================
+   SKING AGROTECH - Centralized Responsive Breakpoints (Deduplicated)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .sking-sunrise-footer .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+  .admin-sidebar {
+    position: relative;
+  }
+  .bv-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .nav-container {
+    flex-wrap: wrap;
+    padding: 10px 0;
+  }
+  .brand-logo-img {
+    height: 40px;
+    width: 40px;
+  }
+  .header-search-box {
+    order: 4;
+    flex: 1 1 100%;
+    max-width: 100%;
+    margin: 8px 0 2px;
+  }
+  .header-search-input {
+    border-radius: 10px;
+    padding: 8px 64px 8px 12px;
+  }
+  .header-search-submit-btn {
+    border-radius: 8px;
+  }
+  .about-story-highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bulk-cta-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 30px 24px;
+    gap: 20px;
+  }
+  .bulk-cta-action,
+  .bulk-cta-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--white);
+    flex-direction: column;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    align-items: flex-start;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .grid-3,
+  .grid-2,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .section {
+    padding: 50px 0;
+  }
+  .sking-sunrise-footer .footer-grid {
+    grid-template-columns: 1fr;
+    padding: 34px 0 24px;
+  }
+  .about-sunrise-banner {
+    padding: 42px 0 38px;
+  }
+  .about-banner-pill {
+    font-size: 0.68rem;
+    padding: 5px 12px;
+  }
+  .about-showcase-box,
+  .mv-showcase-box,
+  .bv-showcase-box {
+    padding: 24px 18px;
+    border-radius: 16px;
+  }
+  .about-story-img {
+    height: 260px;
+  }
+  .product-detail-img {
+    height: 300px;
+  }
+}
+
+@media (max-width: 640px) {
+  .product-search-box {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+  .product-category-select {
+    flex: 1 1 auto;
+  }
+  .sking-sunrise-footer .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .bv-grid,
+  .about-story-highlights {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
